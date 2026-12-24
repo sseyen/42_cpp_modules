@@ -1,9 +1,10 @@
 #include "Intern.hpp"
-
-#include <iostream>
 #include "ShrubberyCreationForm.hpp"
 #include "RobotomyRequestForm.hpp"
 #include "PresidentialPardonForm.hpp"
+#include <iostream>
+
+typedef AForm* (*FormCreator)(const std::string& target);
 
 Intern::Intern() {
 }
@@ -31,8 +32,16 @@ static AForm* createPresidential(const std::string& target) {
 }
 
 AForm* Intern::makeForm(const std::string& name, const std::string& target) const {
-	std::string names[] = {"shrubbery creation", "robotomy request", "presidential pardon"};
-	AForm* (*creators[])(const std::string&) = {&createShrubbery, &createRobotomy, &createPresidential};
+	const std::string names[] = {
+		"shrubbery creation",
+		"robotomy request",
+		"presidential pardon"
+	};
+	const FormCreator creators[] = {
+		&createShrubbery,
+		&createRobotomy,
+		&createPresidential
+	};
 
 	for (int i = 0; i < 3; i++) {
 		if (names[i] == name) {
