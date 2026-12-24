@@ -1,12 +1,18 @@
 #include "FragTrap.hpp"
 #include <iostream>
 
-// Default constructor
+FragTrap::FragTrap() : ClapTrap() {
+	this->hitPoints = 100;
+	this->energyPoints = 100;
+	this->attackDamage = 30;
+	std::cout << "FragTrap " << this->name << " constructor called" << std::endl;
+}
+
 FragTrap::FragTrap(const std::string& name) : ClapTrap(name) {
-	_hit_points = 100;
-    _energy_points = 100;
-    _attack_damage = 30;
-	std::cout << "FragTrap " <<  _name << " constructor called" << std::endl;
+	this->hitPoints = 100;
+	this->energyPoints = 100;
+	this->attackDamage = 30;
+	std::cout << "FragTrap " << this->name << " constructor called" << std::endl;
 }
 
 FragTrap::FragTrap(const FragTrap& other) : ClapTrap(other) {
@@ -19,10 +25,10 @@ FragTrap& FragTrap::operator=(const FragTrap& other) {
 	return *this;
 }
 
-FragTrap::~FragTrap(void) {
-	std::cout << "FragTrap " << _name << " destructor called" << std::endl;
+FragTrap::~FragTrap() {
+	std::cout << "FragTrap " << this->name << " destructor called" << std::endl;
 }
 
-void FragTrap::highFivesGuys(void) {
-	std::cout << "FragTrap " << _name << " requests positive high fives!" << std::endl;
+void FragTrap::highFivesGuys() {
+	std::cout << "FragTrap " << this->name << " requests positive high fives!" << std::endl;
 }
