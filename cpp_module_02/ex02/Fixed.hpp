@@ -4,46 +4,46 @@
 #include <ostream>
 
 class Fixed {
-private:
-	int _value;
-	static const int _fractional_bits = 8;
+	private:
+		int value;
+		static const int fractionalBits = 8;
 
-public:
-	Fixed();
-	Fixed(int const rawInt);
-	Fixed(float const rawFloat);
-	Fixed(Fixed const& other);
-	Fixed& operator=(Fixed const& rhs);
-	~Fixed();
+	public:
+		Fixed();
+		Fixed(const int rawInt);
+		Fixed(const float rawFloat);
+		Fixed(const Fixed& other);
+		Fixed& operator=(const Fixed& rhs);
+		~Fixed();
 
-	int getRawBits(void) const;
-	void setRawBits(int const raw);
-	float toFloat(void) const;
-	int toInt(void) const;
+		int getRawBits() const;
+		void setRawBits(const int raw);
+		float toFloat() const;
+		int toInt() const;
 
-	bool operator>(Fixed const& other) const;
-	bool operator<(Fixed const& other) const;
-	bool operator>=(Fixed const& other) const;
-	bool operator<=(Fixed const& other) const;
-	bool operator==(Fixed const& other) const;
-	bool operator!=(Fixed const& other) const;
+		bool operator>(const Fixed& other) const;
+		bool operator<(const Fixed& other) const;
+		bool operator>=(const Fixed& other) const;
+		bool operator<=(const Fixed& other) const;
+		bool operator==(const Fixed& other) const;
+		bool operator!=(const Fixed& other) const;
 
-	Fixed operator+(Fixed const& other) const;
-	Fixed operator-(Fixed const& other) const;
-	Fixed operator*(Fixed const& other) const;
-	Fixed operator/(Fixed const& other) const;
+		Fixed operator+(const Fixed& other) const;
+		Fixed operator-(const Fixed& other) const;
+		Fixed operator*(const Fixed& other) const;
+		Fixed operator/(const Fixed& other) const;
 
-	Fixed& operator++(void);
-	Fixed operator++(int);
-	Fixed& operator--(void);
-	Fixed operator--(int);
+		Fixed& operator++();
+		Fixed operator++(int);
+		Fixed& operator--();
+		Fixed operator--(int);
 
-	static Fixed& min(Fixed& a, Fixed& b);
-	static Fixed const& min(Fixed const& a, Fixed const& b);
-	static Fixed& max(Fixed& a, Fixed& b);
-	static Fixed const& max(Fixed const& a, Fixed const& b);
+		static Fixed& min(Fixed& a, Fixed& b);
+		static const Fixed& min(const Fixed& a, const Fixed& b);
+		static Fixed& max(Fixed& a, Fixed& b);
+		static const Fixed& max(const Fixed& a, const Fixed& b);
 };
 
-std::ostream& operator<<(std::ostream& out, Fixed const& fixed);
+std::ostream& operator<<(std::ostream& out, const Fixed& fixed);
 
 #endif

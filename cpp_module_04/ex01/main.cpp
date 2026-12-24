@@ -3,8 +3,7 @@
 #include "Dog.hpp"
 #include "Cat.hpp"
 
-int main(void)
-{
+int main() {
 	std::cout << std::endl;
 	std::cout << "TEST 1 | delete through Animal*" << std::endl;
 	std::cout << "--------------------------------" << std::endl;
@@ -35,8 +34,7 @@ int main(void)
 	zoo[2] = new Cat();
 	zoo[3] = new Cat();
 
-	for (int i = 0; i < size; i++)
-	{
+	for (int i = 0; i < size; i++) {
 		std::cout << "zoo[" << i << "] | "
 		          << zoo[i]->getType() << " | sound: ";
 		zoo[i]->makeSound();
@@ -50,16 +48,16 @@ int main(void)
 	std::cout << "--------------------------------" << std::endl;
 
 	Dog original;
-	Dog by_ctor(original);
-	Dog by_assign;
-	by_assign = original;
+	Dog byCtor(original);
+	Dog byAssign;
+	byAssign = original;
 
 	std::cout << "original | brain: " << original.getBrain() << std::endl;
-	std::cout << "by_ctor  | brain: " << by_ctor.getBrain() << std::endl;
-	std::cout << "by_assign| brain: " << by_assign.getBrain() << std::endl;
+	std::cout << "by_ctor  | brain: " << byCtor.getBrain() << std::endl;
+	std::cout << "by_assign| brain: " << byAssign.getBrain() << std::endl;
 
-	if (original.getBrain() != by_ctor.getBrain()
-		&& original.getBrain() != by_assign.getBrain())
+	if (original.getBrain() != byCtor.getBrain()
+		&& original.getBrain() != byAssign.getBrain())
 		std::cout << "=> deep copy (different brain addresses)" << std::endl;
 	else
 		std::cout << "=> shallow copy FAIL" << std::endl;

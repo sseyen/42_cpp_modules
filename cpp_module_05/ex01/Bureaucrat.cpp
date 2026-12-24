@@ -38,7 +38,7 @@ const std::string& Bureaucrat::getName() const {
 int Bureaucrat::getGrade() const {
 	return this->grade;
 }
-		
+
 void Bureaucrat::incrementGrade() {
 	if (this->grade - 1 < HIGHEST_GRADE)
 		throw Bureaucrat::GradeTooHighException();

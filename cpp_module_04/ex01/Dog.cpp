@@ -2,34 +2,33 @@
 #include "Animal.hpp"
 #include <iostream>
 
-// Default constructor
-Dog::Dog(void) : Animal() {
-	_type = "Dog";
-	_brain = new Brain();
+Dog::Dog() : Animal() {
+	this->type = "Dog";
+	this->brain = new Brain();
 	std::cout << "Dog: constructor called" << std::endl;
 }
 
-Dog::Dog(const Dog& other) : Animal(other), _brain(new Brain(*other._brain)) {}
+Dog::Dog(const Dog& other) : Animal(other), brain(new Brain(*other.brain)) {
+}
 
 Dog& Dog::operator=(const Dog& other) {
 	if (this != &other) {
-		delete _brain;
-		_brain = new Brain(*other._brain);
+		delete this->brain;
+		this->brain = new Brain(*other.brain);
 		Animal::operator=(other);
 	}
 	return *this;
 }
 
-Dog::~Dog(void) {
+Dog::~Dog() {
 	std::cout << "Dog: destructor called" << std::endl;
-	delete _brain;
+	delete this->brain;
 }
 
-void Dog::makeSound(void) const {
+void Dog::makeSound() const {
 	std::cout << "Bark!" << std::endl;
-	
 }
 
-Brain* Dog::getBrain(void) const {
-	return (_brain);
+Brain* Dog::getBrain() const {
+	return this->brain;
 }

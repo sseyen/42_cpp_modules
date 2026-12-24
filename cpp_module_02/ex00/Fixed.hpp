@@ -2,18 +2,18 @@
 #define FIXED_HPP
 
 class Fixed {
-private:
-	int _value;
-	static const int _fractional_bits = 8;
+	private:
+		int value;
+		static const int fractionalBits = 8;
 
-public:
-	Fixed(void);
-	Fixed(Fixed const& other);
-	Fixed& operator=(Fixed const& rhs);
-	~Fixed(void);
+	public:
+		Fixed();
+		Fixed(const Fixed& other);
+		Fixed& operator=(const Fixed& rhs);
+		~Fixed();
 
-	int getRawBits(void) const ;
-	void setRawBits(int const raw);
+		int getRawBits() const;
+		void setRawBits(const int raw);
 };
 
 #endif

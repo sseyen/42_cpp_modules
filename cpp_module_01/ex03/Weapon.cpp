@@ -10,7 +10,7 @@ Weapon::~Weapon() {
 }
 
 const std::string& Weapon::getType() const {
-	return (type);
+	return this->type;
 }
 
 void Weapon::setType(const std::string& type) {

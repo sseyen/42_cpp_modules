@@ -2,13 +2,13 @@
 #include <string>
 #include <iostream>
 
-// Default constructor
-WrongCat::WrongCat(void) : WrongAnimal() {
-	_type = "WrongCat";
-	std::cout << _type << ": constructor called" << std::endl;
+WrongCat::WrongCat() : WrongAnimal() {
+	this->type = "WrongCat";
+	std::cout << this->type << ": constructor called" << std::endl;
 }
 
-WrongCat::WrongCat(const WrongCat& other) : WrongAnimal(other) {}
+WrongCat::WrongCat(const WrongCat& other) : WrongAnimal(other) {
+}
 
 WrongCat& WrongCat::operator=(const WrongCat& other) {
 	if (this != &other) {
@@ -17,12 +17,10 @@ WrongCat& WrongCat::operator=(const WrongCat& other) {
 	return *this;
 }
 
-WrongCat::~WrongCat(void) {
-	std::cout << _type << ": destructor called" << std::endl;
+WrongCat::~WrongCat() {
+	std::cout << this->type << ": destructor called" << std::endl;
 }
 
-void WrongCat::makeSound(void) const {
+void WrongCat::makeSound() const {
 	std::cout << "* wrong WrongCat noise *" << std::endl;
 }
-
-

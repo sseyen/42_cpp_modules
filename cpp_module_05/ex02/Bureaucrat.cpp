@@ -38,7 +38,7 @@ const std::string& Bureaucrat::getName() const {
 int Bureaucrat::getGrade() const {
 	return this->grade;
 }
-		
+
 void Bureaucrat::incrementGrade() {
 	if (this->grade - 1 < HIGHEST_GRADE)
 		throw Bureaucrat::GradeTooHighException();
@@ -67,10 +67,10 @@ void Bureaucrat::executeForm(const AForm& f) const {
 		std::cout << this->name << " executed " << f.getName() << std::endl;
 	}
 	catch (const std::exception& e) {
-		std::cout << this->name << " couldn't execute " << f.getName() << " because " << e.what() << "." << std::endl;
+		std::cout << this->name << " couldn't execute " << f.getName()
+			<< " because " << e.what() << "." << std::endl;
 	}
 }
-
 
 std::ostream& operator<<(std::ostream& os, const Bureaucrat& b) {
 	os << b.getName() << ", bureaucrat grade " << b.getGrade() << ".";

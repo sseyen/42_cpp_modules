@@ -2,8 +2,7 @@
 #include <string>
 #include <iostream>
 
-// Default constructor
-Animal::Animal(void) : _type("Animal") {
+Animal::Animal() : type("Animal") {
 	std::cout << "Animal: constructor called" << std::endl;
 }
 
@@ -13,15 +12,15 @@ Animal::Animal(const Animal& other) {
 
 Animal& Animal::operator=(const Animal& other) {
 	if (this != &other) {
-		_type = other._type;
+		this->type = other.type;
 	}
 	return *this;
 }
 
-Animal::~Animal(void) {
+Animal::~Animal() {
 	std::cout << "Animal: destructor called" << std::endl;
 }
 
-std::string Animal::getType(void) const {
-	return (_type);
+std::string Animal::getType() const {
+	return this->type;
 }

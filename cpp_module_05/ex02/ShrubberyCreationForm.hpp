@@ -6,10 +6,10 @@
 class ShrubberyCreationForm : public AForm {
 	private:
 		std::string target;
-	
+
 	protected:
 		void executeAction() const;
-	
+
 	public:
 		ShrubberyCreationForm();
 		ShrubberyCreationForm(const std::string& target);

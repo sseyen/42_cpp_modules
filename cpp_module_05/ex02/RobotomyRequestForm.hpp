@@ -6,10 +6,10 @@
 class RobotomyRequestForm : public AForm {
 	private:
 		std::string target;
-	
+
 	protected:
 		void executeAction() const;
-	
+
 	public:
 		RobotomyRequestForm();
 		RobotomyRequestForm(const std::string& target);

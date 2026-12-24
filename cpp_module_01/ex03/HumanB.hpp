@@ -5,16 +5,16 @@
 #include "Weapon.hpp"
 
 class HumanB {
-private:
-	std::string name;
-	Weapon* weapon;
+	private:
+		std::string name;
+		Weapon* weapon;
 
-public:
-	HumanB(const std::string& name);
-	~HumanB();
+	public:
+		HumanB(const std::string& name);
+		~HumanB();
 
-	void attack();
-	void setWeapon(Weapon& weapon);
+		void attack();
+		void setWeapon(Weapon& weapon);
 };
 
 #endif

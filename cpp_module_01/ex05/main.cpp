@@ -1,6 +1,6 @@
 #include "Harl.hpp"
 
-int main(void) {
+int main() {
 	Harl harl;
 
 	harl.complain("DEBUG");
@@ -8,5 +8,5 @@ int main(void) {
 	harl.complain("WARNING");
 	harl.complain("ERROR");
 
-	return (0);
+	return 0;
 }

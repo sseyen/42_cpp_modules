@@ -3,8 +3,7 @@
 #include "Dog.hpp"
 #include "Cat.hpp"
 
-int main(void)
-{
+int main() {
 	std::cout << std::endl;
 	std::cout << "TEST 1 | Animal is abstract" << std::endl;
 	std::cout << "--------------------------------" << std::endl;

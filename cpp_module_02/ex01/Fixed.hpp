@@ -4,24 +4,24 @@
 #include <ostream>
 
 class Fixed {
-private:
-	int _value;
-	static const int _fractional_bits = 8;
+	private:
+		int value;
+		static const int fractionalBits = 8;
 
-public:
-	Fixed();
-	Fixed(int const rawInt);
-	Fixed(float const rawFloat);
-	Fixed(Fixed const& other);
-	Fixed& operator=(Fixed const& rhs);
-	~Fixed();
+	public:
+		Fixed();
+		Fixed(const int rawInt);
+		Fixed(const float rawFloat);
+		Fixed(const Fixed& other);
+		Fixed& operator=(const Fixed& rhs);
+		~Fixed();
 
-	int getRawBits(void) const;
-	void setRawBits(int const raw);
-	float toFloat(void) const;
-	int toInt(void) const;
+		int getRawBits() const;
+		void setRawBits(const int raw);
+		float toFloat() const;
+		int toInt() const;
 };
 
-std::ostream& operator<<(std::ostream& out, Fixed const& fixed);
+std::ostream& operator<<(std::ostream& out, const Fixed& fixed);
 
 #endif

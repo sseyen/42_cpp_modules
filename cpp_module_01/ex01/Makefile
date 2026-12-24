@@ -1,8 +1,8 @@
 NAME = moar-brainz
 
 SRCS = main.cpp \
-	   Zombie.cpp \
-	   zombieHorde.cpp
+		Zombie.cpp \
+		zombieHorde.cpp
 
 OBJS = $(SRCS:.cpp=.o)
 
@@ -27,4 +27,3 @@ fclean: clean
 re: fclean all
 
 .PHONY: all clean fclean re
-	

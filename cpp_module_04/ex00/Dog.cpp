@@ -2,13 +2,13 @@
 #include "Animal.hpp"
 #include <iostream>
 
-// Default constructor
-Dog::Dog(void) : Animal() {
-	_type = "Dog";
+Dog::Dog() : Animal() {
+	this->type = "Dog";
 	std::cout << "Dog: constructor called" << std::endl;
 }
 
-Dog::Dog(const Dog& other) : Animal(other) {}
+Dog::Dog(const Dog& other) : Animal(other) {
+}
 
 Dog& Dog::operator=(const Dog& other) {
 	if (this != &other) {
@@ -17,11 +17,10 @@ Dog& Dog::operator=(const Dog& other) {
 	return *this;
 }
 
-Dog::~Dog(void) {
+Dog::~Dog() {
 	std::cout << "Dog: destructor called" << std::endl;
 }
 
-void Dog::makeSound(void) const {
+void Dog::makeSound() const {
 	std::cout << "Bark!" << std::endl;
-	
 }

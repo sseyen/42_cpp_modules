@@ -13,7 +13,7 @@ class Form {
 		bool isSigned;
 		const int gradeToSign;
 		const int gradeToExecute;
-	
+
 	public:
 		Form();
 		Form(const std::string& name, int gradeToSign, int gradeToExecute);
@@ -39,7 +39,6 @@ class Form {
 		};
 };
 
-std::ostream& operator<<(std::ostream& os, const Form& b);
+std::ostream& operator<<(std::ostream& os, const Form& f);
 
-
-#endif 
+#endif

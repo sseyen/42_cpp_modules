@@ -1,17 +1,17 @@
 #ifndef WRONGCAT_HPP
 #define WRONGCAT_HPP
+
 #include <string>
 #include "WrongAnimal.hpp"
 
-class WrongCat : public WrongAnimal
-{
+class WrongCat : public WrongAnimal {
 	public:
-		WrongCat(void);
+		WrongCat();
 		WrongCat(const WrongCat& other);
 		WrongCat& operator=(const WrongCat& other);
-		~WrongCat(void);
+		~WrongCat();
 
-		void makeSound(void) const;
+		void makeSound() const;
 };
 
-#endif // WRONGCAT_HPP
+#endif

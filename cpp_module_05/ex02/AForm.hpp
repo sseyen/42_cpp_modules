@@ -16,7 +16,7 @@ class AForm {
 
 	protected:
 		virtual void executeAction() const = 0;
-	
+
 	public:
 		AForm();
 		AForm(const std::string& name, int gradeToSign, int gradeToExecute);
@@ -48,7 +48,6 @@ class AForm {
 		};
 };
 
-std::ostream& operator<<(std::ostream& os, const AForm& b);
+std::ostream& operator<<(std::ostream& os, const AForm& f);
 
-
-#endif 
+#endif

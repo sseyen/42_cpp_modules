@@ -5,18 +5,19 @@
 #include <iostream>
 
 class PhoneBook {
-private:
-	Contact	_contacts[8];
-	int		_contactCount;
-	int		_index;
-public:
-	PhoneBook();
-	~PhoneBook();
+	private:
+		Contact contacts[8];
+		int contactCount;
+		int index;
 
-	Contact		getContact(int index) const;
-	int			getContactCount() const;
-	void		addContact(Contact& contact);
-	void		displayContacts() const;
+	public:
+		PhoneBook();
+		~PhoneBook();
+
+		Contact getContact(int index) const;
+		int getContactCount() const;
+		void addContact(Contact& contact);
+		void displayContacts() const;
 };
 
-#endif // PHONEBOOK_HPP
+#endif

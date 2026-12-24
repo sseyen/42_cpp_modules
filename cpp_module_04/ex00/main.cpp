@@ -5,8 +5,7 @@
 #include "WrongAnimal.hpp"
 #include "WrongCat.hpp"
 
-int main(void)
-{
+int main() {
 	std::cout << "=== Polymorphism (virtual) ===" << std::endl;
 
 	const Animal* meta = new Animal();

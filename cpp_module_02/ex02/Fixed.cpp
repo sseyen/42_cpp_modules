@@ -1,130 +1,130 @@
 #include "Fixed.hpp"
 #include <cmath>
 
-Fixed::Fixed(void) : _value(0) {
+Fixed::Fixed() : value(0) {
 }
 
-Fixed::Fixed(int const rawInt) : _value(rawInt << _fractional_bits) {
+Fixed::Fixed(const int rawInt) : value(rawInt << fractionalBits) {
 }
 
-Fixed::Fixed(float const rawFloat) : _value(roundf(rawFloat * (1 << _fractional_bits))) {
+Fixed::Fixed(const float rawFloat) : value(roundf(rawFloat * (1 << fractionalBits))) {
 }
 
-Fixed::Fixed(Fixed const& other) : _value(other._value) {
+Fixed::Fixed(const Fixed& other) : value(other.value) {
 }
 
-Fixed& Fixed::operator=(Fixed const& rhs) {
+Fixed& Fixed::operator=(const Fixed& rhs) {
 	if (this != &rhs)
-		_value = rhs._value;
+		this->value = rhs.value;
 	return *this;
 }
 
-Fixed::~Fixed(void) {
+Fixed::~Fixed() {
 }
 
-int Fixed::getRawBits(void) const {
-	return _value;
+int Fixed::getRawBits() const {
+	return this->value;
 }
 
-void Fixed::setRawBits(int const raw) {
-	_value = raw;
+void Fixed::setRawBits(const int raw) {
+	this->value = raw;
 }
 
-float Fixed::toFloat(void) const {
-	return static_cast<float>(_value) / (1 << _fractional_bits);
+float Fixed::toFloat() const {
+	return static_cast<float>(this->value) / (1 << fractionalBits);
 }
 
-int Fixed::toInt(void) const {
-	return _value >> _fractional_bits;
+int Fixed::toInt() const {
+	return this->value >> fractionalBits;
 }
 
-bool Fixed::operator>(Fixed const& other) const {
-	return _value > other._value;
+bool Fixed::operator>(const Fixed& other) const {
+	return this->value > other.value;
 }
 
-bool Fixed::operator<(Fixed const& other) const {
-	return _value < other._value;
+bool Fixed::operator<(const Fixed& other) const {
+	return this->value < other.value;
 }
 
-bool Fixed::operator>=(Fixed const& other) const {
-	return _value >= other._value;
+bool Fixed::operator>=(const Fixed& other) const {
+	return this->value >= other.value;
 }
 
-bool Fixed::operator<=(Fixed const& other) const {
-	return _value <= other._value;
+bool Fixed::operator<=(const Fixed& other) const {
+	return this->value <= other.value;
 }
 
-bool Fixed::operator==(Fixed const& other) const {
-	return _value == other._value;
+bool Fixed::operator==(const Fixed& other) const {
+	return this->value == other.value;
 }
 
-bool Fixed::operator!=(Fixed const& other) const {
-	return _value != other._value;
+bool Fixed::operator!=(const Fixed& other) const {
+	return this->value != other.value;
 }
 
-Fixed Fixed::operator+(Fixed const& other) const {
+Fixed Fixed::operator+(const Fixed& other) const {
 	Fixed result;
-	result.setRawBits(_value + other._value);
+	result.setRawBits(this->value + other.value);
 	return result;
 }
 
-Fixed Fixed::operator-(Fixed const& other) const {
+Fixed Fixed::operator-(const Fixed& other) const {
 	Fixed result;
-	result.setRawBits(_value - other._value);
+	result.setRawBits(this->value - other.value);
 	return result;
 }
 
-Fixed Fixed::operator*(Fixed const& other) const {
+Fixed Fixed::operator*(const Fixed& other) const {
 	Fixed result;
-	result.setRawBits((static_cast<long>(_value) * other._value) >> _fractional_bits);
+	result.setRawBits((static_cast<long>(this->value) * other.value) >> fractionalBits);
 	return result;
 }
 
-Fixed Fixed::operator/(Fixed const& other) const {
+Fixed Fixed::operator/(const Fixed& other) const {
 	Fixed result;
-	result.setRawBits((static_cast<long>(_value) << _fractional_bits) / other._value);
+	result.setRawBits((static_cast<long>(this->value) << fractionalBits) / other.value);
 	return result;
 }
 
-Fixed& Fixed::operator++(void) {
-	_value += 1;
+Fixed& Fixed::operator++() {
+	this->value += 1;
 	return *this;
 }
 
 Fixed Fixed::operator++(int) {
 	Fixed old = *this;
-	_value += 1;
+	this->value += 1;
 	return old;
 }
 
-Fixed& Fixed::operator--(void) {
-	_value -= 1;
+Fixed& Fixed::operator--() {
+	this->value -= 1;
 	return *this;
 }
 
 Fixed Fixed::operator--(int) {
 	Fixed old = *this;
-	_value -= 1;
+	this->value -= 1;
 	return old;
 }
 
 Fixed& Fixed::min(Fixed& a, Fixed& b) {
-	return (a._value < b._value) ? a : b;
+	return (a.value < b.value) ? a : b;
 }
 
-Fixed const& Fixed::min(Fixed const& a, Fixed const& b) {
-	return (a._value < b._value) ? a : b;
+const Fixed& Fixed::min(const Fixed& a, const Fixed& b) {
+	return (a.value < b.value) ? a : b;
 }
 
 Fixed& Fixed::max(Fixed& a, Fixed& b) {
-	return (a._value > b._value) ? a : b;
+	return (a.value > b.value) ? a : b;
 }
 
-Fixed const& Fixed::max(Fixed const& a, Fixed const& b) {
-	return (a._value > b._value) ? a : b;
+const Fixed& Fixed::max(const Fixed& a, const Fixed& b) {
+	return (a.value > b.value) ? a : b;
 }
 
-std::ostream& operator<<(std::ostream& out, Fixed const& fixed) {
+std::ostream& operator<<(std::ostream& out, const Fixed& fixed) {
 	out << fixed.toFloat();
 	return out;
 }

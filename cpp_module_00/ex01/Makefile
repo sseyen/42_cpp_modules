@@ -1,8 +1,8 @@
 NAME = phonebook
 
 SRCS = main.cpp \
-	   Contact.cpp \
-	   PhoneBook.cpp
+		Contact.cpp \
+		PhoneBook.cpp
 
 OBJS = $(SRCS:.cpp=.o)
 
@@ -27,4 +27,3 @@ fclean: clean
 re: fclean all
 
 .PHONY: all clean fclean re
-	

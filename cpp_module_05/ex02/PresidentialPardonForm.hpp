@@ -6,10 +6,10 @@
 class PresidentialPardonForm : public AForm {
 	private:
 		std::string target;
-	
+
 	protected:
 		void executeAction() const;
-	
+
 	public:
 		PresidentialPardonForm();
 		PresidentialPardonForm(const std::string& target);

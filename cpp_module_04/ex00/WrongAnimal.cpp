@@ -2,10 +2,9 @@
 #include <string>
 #include <iostream>
 
-// Default constructor
-WrongAnimal::WrongAnimal(void) {
-	_type = "WrongAnimal";
-	std::cout << _type << ": constructor called" << std::endl;
+WrongAnimal::WrongAnimal() {
+	this->type = "WrongAnimal";
+	std::cout << this->type << ": constructor called" << std::endl;
 }
 
 WrongAnimal::WrongAnimal(const WrongAnimal& other) {
@@ -14,19 +13,19 @@ WrongAnimal::WrongAnimal(const WrongAnimal& other) {
 
 WrongAnimal& WrongAnimal::operator=(const WrongAnimal& other) {
 	if (this != &other) {
-		_type = other._type;
+		this->type = other.type;
 	}
 	return *this;
 }
 
-WrongAnimal::~WrongAnimal(void) {
-	std::cout << _type << ": destructor called" << std::endl;
+WrongAnimal::~WrongAnimal() {
+	std::cout << this->type << ": destructor called" << std::endl;
 }
 
-void WrongAnimal::makeSound(void) const {
+void WrongAnimal::makeSound() const {
 	std::cout << "* wrong WrongAnimal noise *" << std::endl;
 }
 
-std::string WrongAnimal::getType(void) const {
-	return (_type);
+std::string WrongAnimal::getType() const {
+	return this->type;
 }

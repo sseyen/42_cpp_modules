@@ -1,10 +1,10 @@
 NAME = ${notdir ${CURDIR}}
 
 SRCS = main.cpp \
-	Animal.cpp \
-	Cat.cpp \
-	Dog.cpp \
-	Brain.cpp
+		Animal.cpp \
+		Cat.cpp \
+		Dog.cpp \
+		Brain.cpp
 
 OBJS = $(SRCS:.cpp=.o)
 
@@ -29,4 +29,3 @@ fclean: clean
 re: fclean all
 
 .PHONY: all clean fclean re
-	

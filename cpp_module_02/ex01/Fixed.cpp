@@ -2,52 +2,52 @@
 #include <iostream>
 #include <cmath>
 
-Fixed::Fixed(void) : _value(0) {
+Fixed::Fixed() : value(0) {
 	std::cout << "Default constructor called" << std::endl;
 }
 
-Fixed::Fixed(int const rawInt) : _value(rawInt << _fractional_bits) {
+Fixed::Fixed(const int rawInt) : value(rawInt << fractionalBits) {
 	std::cout << "Int constructor called" << std::endl;
 }
 
-Fixed::Fixed(float const rawFloat) : _value(roundf(rawFloat * (1 << _fractional_bits))) {
+Fixed::Fixed(const float rawFloat) : value(roundf(rawFloat * (1 << fractionalBits))) {
 	std::cout << "Float constructor called" << std::endl;
 }
 
-Fixed::Fixed(Fixed const& other) : _value(other._value) {
+Fixed::Fixed(const Fixed& other) : value(other.value) {
 	std::cout << "Copy constructor called" << std::endl;
 }
 
-Fixed& Fixed::operator=(Fixed const& rhs) {
+Fixed& Fixed::operator=(const Fixed& rhs) {
 	std::cout << "Copy assignment operator called" << std::endl;
 	if (this != &rhs)
-		_value = rhs._value;
+		this->value = rhs.value;
 	return *this;
 }
 
-Fixed::~Fixed(void) {
+Fixed::~Fixed() {
 	std::cout << "Destructor called" << std::endl;
 }
 
-int Fixed::getRawBits(void) const {
+int Fixed::getRawBits() const {
 	std::cout << "getRawBits member function called" << std::endl;
-	return _value;
+	return this->value;
 }
 
-void Fixed::setRawBits(int const raw) {
+void Fixed::setRawBits(const int raw) {
 	std::cout << "setRawBits member function called" << std::endl;
-	_value = raw;
+	this->value = raw;
 }
 
-float Fixed::toFloat(void) const {
-	return static_cast<float>(_value) / (1 << _fractional_bits);
+float Fixed::toFloat() const {
+	return static_cast<float>(this->value) / (1 << fractionalBits);
 }
 
-int Fixed::toInt(void) const {
-	return _value >> _fractional_bits;
+int Fixed::toInt() const {
+	return this->value >> fractionalBits;
 }
 
-std::ostream& operator<<(std::ostream& out, Fixed const& fixed) {
+std::ostream& operator<<(std::ostream& out, const Fixed& fixed) {
 	out << fixed.toFloat();
 	return out;
 }
