@@ -1,6 +1,6 @@
 NAME = sed-is-for-losers
 
-SRCS = main.cpp 
+SRCS = main.cpp
 
 OBJS = $(SRCS:.cpp=.o)
 
@@ -25,4 +25,3 @@ fclean: clean
 re: fclean all
 
 .PHONY: all clean fclean re
-	
